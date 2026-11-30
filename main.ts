@@ -16,6 +16,13 @@ if (/[\n\r]/.test(LINE)) {
   throw new Error("entry must be a single line: no newline characters allowed");
 }
 
+// The judge tie-break favours fewer bytes, so guard the byte length too:
+// a multi-byte character could pass the char gate while blowing the byte budget.
+const bytes = Buffer.byteLength(LINE, "utf8");
+if (bytes > 160) {
+  throw new Error(`entry must be at most 160 bytes, got ${bytes}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
 chmodSync("/output/entry.txt", 0o644);
