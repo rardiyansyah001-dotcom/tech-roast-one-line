@@ -1,9 +1,10 @@
-// One-Line Tech Roast
+// One-Line Tech Roast — v2
 // Writes a single roast line to /output/entry.txt (1-160 chars, no trailing newline).
+// v2: software-update roast — the update is the butt of the joke, not the user.
 import { mkdirSync, writeFileSync, readFileSync, chmodSync } from "node:fs";
 
 const LINE =
-  "My phone dies at 20% battery because even it refuses to work overtime without pay.";
+  "The update fixed twelve bugs I never noticed and introduced one I now notice every day.";
 
 const chars = [...LINE].length;
 if (chars < 1 || chars > 160) {
